@@ -1,0 +1,15 @@
+{
+  "name": "Hopedale Blue 4th Grade Travel",
+  "short_name": "Hopedale Blue",
+  "description": "Plays and game schedule for Hopedale Blue 4th grade travel basketball",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b1554",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Team Playbook</title>
+<title>Hopedale Blue Playbook</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1554">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Hopedale Blue">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -259,6 +264,7 @@ $('glist').innerHTML=GAMES.map((g,i)=>{const d=gdate(g[0]),cls=ni>=0&&i<ni?'past
 if(ni>=0){const g=GAMES[ni],d=gdate(g[0]);$('next').innerHTML='<span class="lab">Next game</span><span class="big">'+(g[1]==='A'?'at ':'vs ')+g[2]+'</span><span>Sunday, '+MON[d.getMonth()]+' '+d.getDate()+' at '+g[5]+' · '+(g[1]==='H'?'Home':'Away')+' · '+g[3]+'</span><a href="'+map(g[4])+'" target="_blank" rel="noopener">Get directions</a>'}else $('next').innerHTML='<span class="lab">Season complete</span><span class="big">Great season, Hopedale Blue!</span>';
 $('toSched').addEventListener('click',e=>{e.preventDefault();$('schedule').scrollIntoView({behavior:'smooth'})});
 load(pick());
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}
 }
 </script>
 </body>
