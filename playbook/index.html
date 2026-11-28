@@ -129,7 +129,7 @@ ol li.now .n{background:var(--orange);border-color:var(--orange);color:#fff}
 </div>
 <section class="games" id="schedule" aria-labelledby="gh">
   <h2 id="gh">Game schedule</h2>
-  <p class="note">All games are on Sundays. Tip times weren't on the league list, so check the league site or the team chat for times.</p>
+  <p class="note">All games are on Sundays.</p>
   <div class="next" id="next"></div>
   <ul class="glist" id="glist"></ul>
 </section>
@@ -237,17 +237,17 @@ $('bRe').addEventListener('click',()=>{stop();cur=0;still()});
 const pick=()=>PLAYS.find(p=>'#'+p.id===location.hash)||PLAYS[0];
 window.addEventListener('hashchange',()=>load(pick()));
 const GAMES=[
- ['2026-12-06','H','Milton (Gold)','Hopedale Memorial School','Hopedale Memorial School, Hopedale MA'],
- ['2026-12-13','A','Weston (Howard)','Weston Middle School, Court 2','Weston Middle School, Weston MA'],
- ['2027-01-03','H','Arlington (Grey)','Hopedale Memorial School','Hopedale Memorial School, Hopedale MA'],
- ['2027-01-10','A','Parkway (Blue)','The Roxbury Latin School, Court 2','The Roxbury Latin School, West Roxbury MA'],
- ['2027-01-17','H','Millis (Canistrari/Hall)','Hopedale Memorial School','Hopedale Memorial School, Hopedale MA'],
- ['2027-01-24','A','Natick (White)','Kennedy Middle School','Kennedy Middle School, Natick MA'],
- ['2027-01-31','A','Reading (Kerman)','Coolidge Middle School','Coolidge Middle School, Reading MA'],
- ['2027-02-07','H','Dedham (Lombardi)','Hopedale Memorial School','Hopedale Memorial School, Hopedale MA'],
- ['2027-02-14','H','Holliston (Lyskowski)','Hopedale Memorial School','Hopedale Memorial School, Hopedale MA'],
- ['2027-02-21','A','Dedham (McClorey)','Dedham Middle School','Dedham Middle School, Dedham MA'],
- ['2027-02-28','A','Milford (White-Vanderkyel)','Woodland Elementary School','Woodland Elementary School, Milford MA']
+ ['2026-12-06','H','Milton (Gold)','Hopedale Memorial School','Hopedale Memorial School, Hopedale MA','9:00 AM'],
+ ['2026-12-13','A','Weston (Howard)','Weston Middle School, Court 2','Weston Middle School, Weston MA','10:10 AM'],
+ ['2027-01-03','H','Arlington (Grey)','Hopedale Memorial School','Hopedale Memorial School, Hopedale MA','9:00 AM'],
+ ['2027-01-10','A','Parkway (Blue)','The Roxbury Latin School, Court 2','The Roxbury Latin School, West Roxbury MA','11:40 AM'],
+ ['2027-01-17','H','Millis (Canistrari/Hall)','Hopedale Memorial School','Hopedale Memorial School, Hopedale MA','9:00 AM'],
+ ['2027-01-24','A','Natick (White)','Kennedy Middle School','Kennedy Middle School, Natick MA','2:20 PM'],
+ ['2027-01-31','A','Reading (Kerman)','Coolidge Middle School','Coolidge Middle School, Reading MA','2:00 PM'],
+ ['2027-02-07','H','Dedham (Lombardi)','Hopedale Memorial School','Hopedale Memorial School, Hopedale MA','1:00 PM'],
+ ['2027-02-14','H','Holliston (Lyskowski)','Hopedale Memorial School','Hopedale Memorial School, Hopedale MA','9:00 AM'],
+ ['2027-02-21','A','Dedham (McClorey)','Dedham Middle School','Dedham Middle School, Dedham MA','11:00 AM'],
+ ['2027-02-28','A','Milford (White-Vanderkyel)','Woodland Elementary School','Woodland Elementary School, Milford MA','10:30 AM']
 ];
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const map=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
@@ -255,8 +255,8 @@ const today=new Date();today.setHours(0,0,0,0);
 const gdate=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd)};
 const ni=GAMES.findIndex(g=>gdate(g[0])>=today);
 $('glist').innerHTML=GAMES.map((g,i)=>{const d=gdate(g[0]),cls=ni>=0&&i<ni?'past':i===ni?'up':'';
- return '<li class="'+cls+'"><div class="gd">'+MON[d.getMonth()]+' '+d.getDate()+'<small>Sun</small></div><div><div class="go2">'+(g[1]==='A'?'at ':'vs ')+g[2]+'</div><div class="gl">'+g[3]+'</div><a class="dir" href="'+map(g[4])+'" target="_blank" rel="noopener">Directions</a></div><span class="ha '+(g[1]==='H'?'h">Home':'a">Away')+'</span></li>'}).join('');
-if(ni>=0){const g=GAMES[ni],d=gdate(g[0]);$('next').innerHTML='<span class="lab">Next game</span><span class="big">'+(g[1]==='A'?'at ':'vs ')+g[2]+'</span><span>Sunday, '+MON[d.getMonth()]+' '+d.getDate()+' · '+(g[1]==='H'?'Home':'Away')+' · '+g[3]+'</span><a href="'+map(g[4])+'" target="_blank" rel="noopener">Get directions</a>'}else $('next').innerHTML='<span class="lab">Season complete</span><span class="big">Great season, Hopedale Blue!</span>';
+ return '<li class="'+cls+'"><div class="gd">'+MON[d.getMonth()]+' '+d.getDate()+'<small>'+g[5]+'</small></div><div><div class="go2">'+(g[1]==='A'?'at ':'vs ')+g[2]+'</div><div class="gl">'+g[3]+'</div><a class="dir" href="'+map(g[4])+'" target="_blank" rel="noopener">Directions</a></div><span class="ha '+(g[1]==='H'?'h">Home':'a">Away')+'</span></li>'}).join('');
+if(ni>=0){const g=GAMES[ni],d=gdate(g[0]);$('next').innerHTML='<span class="lab">Next game</span><span class="big">'+(g[1]==='A'?'at ':'vs ')+g[2]+'</span><span>Sunday, '+MON[d.getMonth()]+' '+d.getDate()+' at '+g[5]+' · '+(g[1]==='H'?'Home':'Away')+' · '+g[3]+'</span><a href="'+map(g[4])+'" target="_blank" rel="noopener">Get directions</a>'}else $('next').innerHTML='<span class="lab">Season complete</span><span class="big">Great season, Hopedale Blue!</span>';
 $('toSched').addEventListener('click',e=>{e.preventDefault();$('schedule').scrollIntoView({behavior:'smooth'})});
 load(pick());
 }
